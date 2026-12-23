@@ -4,8 +4,10 @@ Cross-platform USB HID driver for CNC MPG pendants. Decodes button presses,
 jog wheel movement, and selector positions into structured Dart objects.
 Encodes machine state back to the pendant's LCD display.
 
-Currently supports XHC xHB04B-family pendants — both wired (LHB04B) and
-wireless (WHB04B), in 4-axis and 6-axis variants.
+An MPG (manual pulse generator) pendant is a handheld remote for a CNC
+machine, with a jog wheel, an axis selector, and buttons. The package
+supports the XHC xHB04B family, both wired (LHB04B) and wireless
+(WHB04B), in 4-axis and 6-axis variants.
 
 ## Features
 
@@ -26,13 +28,10 @@ wireless (WHB04B), in 4-axis and 6-axis variants.
 
 ## Getting started
 
-Add the dependency:
+Add the package:
 
-```yaml
-dependencies:
-  mpg_pendant:
-    git:
-      url: https://github.com/repentsinner/mpg_pendant.git
+```sh
+dart pub add mpg_pendant
 ```
 
 The native `hidapi` library builds automatically via Dart's
@@ -109,8 +108,8 @@ public API or device I/O layer.
 - **Windows** — the pendant enumerates as multiple HID collections; the
   driver probes to identify read vs. write endpoints automatically.
 - **macOS / Linux** — a single HID interface handles both directions.
-- **Linux** — you may need a udev rule to grant non-root access to the
-  device. Example:
+- **Linux** — non-root access to the device can require a udev rule.
+  Example:
 
   ```text
   SUBSYSTEM=="hidraw", ATTRS{idVendor}=="10ce", MODE="0666"
@@ -123,8 +122,8 @@ public API or device I/O layer.
   that exercises all inputs and drives the display at 125 Hz
 - [Issue tracker](https://github.com/repentsinner/mpg_pendant/issues)
 
-This package is a pendant driver only. It does not implement grbl, serial
-communication, or machine control — the consuming application handles that.
+This package is a pendant driver. The consuming application handles
+machine control and communication with the controller.
 
 ## License
 
